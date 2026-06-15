@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Phishing URL Detector</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        .phishing { color: red; font-weight: bold; }
+        .legitimate { color: green; font-weight: bold; }
+        ul { margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<h2>🔍 URL Phishing Detection</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" name="url" placeholder="Enter URL" value="{{ url }}" required style="width:300px;">
+    <button type="submit">Check</button>
+</form>
+
+{% if prediction %}
+    <h3>
+        Prediction:
+        {% if prediction == "Phishing" %}
+            <span class="phishing">{{ prediction }}</span>
+        {% else %}
+            <span class="legitimate">{{ prediction }}</span>
+        {% endif %}
+    </h3>
+
+    <h4>Reasons:</h4>
+    <ul>
+        {% for reason in reasons %}
+            <li>{{ reason }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+</body>
+</html>
